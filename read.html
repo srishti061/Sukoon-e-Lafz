@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Read Poems - Sukoon-e-Lafz</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #fff0f7;
+      color: #5c2b52;
+      padding: 40px 20px;
+    }
+    h2 {
+      text-align: center;
+      color: #c43c86;
+      margin-bottom: 30px;
+    }
+    .search-bar {
+      max-width: 500px;
+      margin: 0 auto 30px auto;
+      display: flex;
+      justify-content: center;
+    }
+    .search-bar input {
+      padding: 10px;
+      width: 100%;
+      border: 2px solid #ffcce6;
+      border-radius: 10px;
+      outline: none;
+    }
+    .writer-box {
+      max-width: 800px;
+      margin: 0 auto 20px auto;
+      background-color: #ffe1ef;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(255, 105, 180, 0.1);
+      overflow: hidden;
+    }
+    .writer-header {
+      padding: 15px 20px;
+      font-weight: 600;
+      font-size: 18px;
+      background-color: #ffcce6;
+      color: #b34474;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .arrow {
+      transition: transform 0.3s ease;
+    }
+    .arrow.rotate {
+      transform: rotate(90deg);
+    }
+    .poems-container {
+      display: none;
+      padding: 20px;
+      background-color: #ffffff;
+    }
+    .poem {
+      margin-bottom: 25px;
+      padding: 15px;
+      background-color: #ffe1ef;
+      border-radius: 8px;
+      white-space: pre-line;
+    }
+    .poem h4 {
+      color: #c43c86;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .poem small {
+      display: block;
+      margin-top: 10px;
+      font-size: 12px;
+      color: #7a3a64;
+    }
+    .poem .controls {
+      margin-top: 10px;
+      display: flex;
+      gap: 10px;
+    }
+    .poem button {
+      padding: 6px 12px;
+      background-color: #c43c86;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .comment-section {
+      margin-top: 10px;
+    }
+    .comment-section input {
+      width: calc(100% - 90px);
+      padding: 6px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    .comment-section button {
+      padding: 6px 10px;
+      margin-left: 5px;
+      font-size: 14px;
+      background-color: #b34474;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .comments {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #5c2b52;
+      padding-left: 10px;
+    }
+    .comment, .reply {
+      margin-bottom: 8px;
+    }
+    .reply {
+      margin-left: 20px;
+      font-size: 13px;
+      color: #6b2a4f;
+    }
+    .reply-input {
+      margin-left: 20px;
+      display: flex;
+      gap: 5px;
+      margin-top: 5px;
+    }
+    .reply-input input {
+      flex: 1;
+      padding: 4px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    .reply-input button {
+      background-color: #a73366;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 4px 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h2>Poems by Writers</h2>
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search writer name...">
+  </div>
+  <div id="poemWrapper"></div>
+
+  <script>
+    const wrapper = document.getElementById('poemWrapper');
+
+    function groupPoemsByWriter(poems) {
+      const map = {};
+      poems.forEach(poem => {
+        if (!map[poem.writer]) map[poem.writer] = [];
+        map[poem.writer].push(poem);
+      });
+      return map;
+    }
+
+    function toggle(header) {
+      const container = header.nextElementSibling;
+      const arrow = header.querySelector('.arrow');
+      const isOpen = container.style.display === 'block';
+      document.querySelectorAll('.poems-container').forEach(e => e.style.display = 'none');
+      document.querySelectorAll('.arrow').forEach(a => a.classList.remove('rotate'));
+      if (!isOpen) {
+        container.style.display = 'block';
+        arrow.classList.add('rotate');
+      }
+    }
+
+    function like(title, writer) {
+      const data = JSON.parse(localStorage.getItem('poems') || '[]');
+      data.forEach(p => {
+        if (p.title === title && p.writer === writer) {
+          p.likes = (p.likes || 0) + 1;
+        }
+      });
+      localStorage.setItem('poems', JSON.stringify(data));
+      render();
+    }
+
+    function addComment(title, writer, input) {
+      const val = input.value.trim();
+      if (!val) return;
+      const data = JSON.parse(localStorage.getItem('poems') || '[]');
+      data.forEach(p => {
+        if (p.title === title && p.writer === writer) {
+          p.comments = p.comments || [];
+          p.comments.push({ text: val, replies: [] });
+        }
+      });
+      localStorage.setItem('poems', JSON.stringify(data));
+      render();
+    }
+
+    function addReply(title, writer, idx, input) {
+      const val = input.value.trim();
+      if (!val) return;
+      const data = JSON.parse(localStorage.getItem('poems') || '[]');
+      data.forEach(p => {
+        if (p.title === title && p.writer === writer) {
+          p.comments[idx].replies.push(val);
+        }
+      });
+      localStorage.setItem('poems', JSON.stringify(data));
+      render();
+    }
+
+    function render(filter = '') {
+      wrapper.innerHTML = '';
+      const savedPoems = JSON.parse(localStorage.getItem('poems') || '[]');
+      const grouped = groupPoemsByWriter(savedPoems);
+
+      for (const [writer, poems] of Object.entries(grouped)) {
+        if (filter && !writer.toLowerCase().includes(filter.toLowerCase())) continue;
+        const box = document.createElement('div');
+        box.className = 'writer-box';
+
+        const head = document.createElement('div');
+        head.className = 'writer-header';
+        head.innerHTML = `<span>Writer: ${writer} (${poems.length} poem${poems.length > 1 ? 's' : ''})</span><span class="arrow">▶</span>`;
+        head.onclick = () => toggle(head);
+
+        const container = document.createElement('div');
+        container.className = 'poems-container';
+
+        poems.forEach(poem => {
+          const div = document.createElement('div');
+          div.className = 'poem';
+          let comments = '';
+          (poem.comments || []).forEach((c, i) => {
+            const replies = (c.replies || []).map(r => `<div class='reply'>↪ ${r}</div>`).join('');
+            comments += `<div class='comment'>💬 ${c.text}
+              <div class='reply-input'>
+                <input type='text' placeholder='Reply...'>
+                <button onclick="addReply('${poem.title}', '${poem.writer}', ${i}, this.previousElementSibling)">Reply</button>
+              </div>
+              ${replies}
+            </div>`;
+          });
+
+          div.innerHTML = `
+            <h4>${poem.title}</h4>
+            <p>${poem.content}</p>
+            <small>Submitted on ${poem.date || 'Unknown Date'}</small>
+            <div class='controls'>
+              <button onclick="like('${poem.title}', '${poem.writer}')">❤️ ${poem.likes || 0} Likes</button>
+            </div>
+            <div class='comment-section'>
+              <input type='text' placeholder='Add a comment...'>
+              <button onclick="addComment('${poem.title}', '${poem.writer}', this.previousElementSibling)">Post</button>
+            </div>
+            <div class='comments'>${comments}</div>
+          `;
+          container.appendChild(div);
+        });
+
+        box.appendChild(head);
+        box.appendChild(container);
+        wrapper.appendChild(box);
+      }
+    }
+
+    document.getElementById('searchInput').addEventListener('input', (e) => render(e.target.value));
+    render();
+  </script>
+</body>
+</html>
+
+

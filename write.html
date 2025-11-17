@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Write a Poem - Sukoon-e-Lafz</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #fff0f7;
+      color: #5c2b52;
+      padding: 40px 20px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #c43c86;
+      margin-bottom: 30px;
+    }
+
+    form {
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: #ffe1ef;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(236, 76, 150, 0.15);
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      border: 1px solid #c43c86;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 12px 25px;
+      background-color: #c43c86;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #ec4c96;
+    }
+
+    .confirmation {
+      display: none;
+      text-align: center;
+      margin-top: 30px;
+      color: #5c2b52;
+    }
+
+    .confirmation a {
+      margin-top: 15px;
+      display: inline-block;
+      text-decoration: none;
+      background-color: #c43c86;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+    }
+
+    .confirmation a:hover {
+      background-color: #ec4c96;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Share Your Poem</h2>
+
+  <!-- ✍️ Poem Submission Form -->
+  <form id="poemForm">
+    <input type="text" id="writer" placeholder="Your Name" required />
+    <input type="text" id="title" placeholder="Poem Title" required />
+    <textarea id="content" placeholder="Write your poem here..." rows="8" required></textarea>
+    <button type="submit">Submit</button>
+  </form>
+
+  <!-- ✅ Confirmation Message -->
+  <div class="confirmation" id="confirmationBox">
+    <h3>Thank you for sharing your words! 💖</h3>
+    <p>Your poem has been saved.</p>
+    <a href="read.html">Go to Read Section →</a>
+  </div>
+
+  <script>
+    const form = document.getElementById("poemForm");
+    const confirmationBox = document.getElementById("confirmationBox");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const title = document.getElementById("title").value.trim();
+      const content = document.getElementById("content").value.trim();
+      const writer = document.getElementById("writer").value.trim();
+
+      if (!title || !content || !writer) {
+        alert("Please fill in all fields.");
+        return;
+      }
+
+      const date = new Date().toLocaleDateString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+      });
+
+      const newPoem = {
+        title,
+        content,
+        writer,
+        date,
+        likes: 0,
+        comments: []
+      };
+
+      const poems = JSON.parse(localStorage.getItem("poems")) || [];
+      poems.push(newPoem);
+      localStorage.setItem("poems", JSON.stringify(poems));
+
+      // ✅ Hide form and show confirmation
+      form.style.display = "none";
+      confirmationBox.style.display = "block";
+    });
+  </script>
+
+</body>
+</html>

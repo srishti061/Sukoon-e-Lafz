@@ -1,0 +1,171 @@
+/* Reset and Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* Layout */
+.split-layout {
+  display: flex;
+  height: 100vh;
+}
+
+/* Left Image Side */
+.image-side {
+  flex: 0.6;
+  background: url('image.png') no-repeat center center / cover;
+}
+
+/* Right Form Side */
+.form-side {
+  flex: 1;
+  background: linear-gradient(135deg, #ffe4f2, #ffd9ec);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Form Container */
+.form-container {
+  width: 100%;
+  max-width: 400px;
+  background: #fff0f7;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 12px 28px rgba(255, 165, 185, 0.3);
+  transition: transform 0.2s ease;
+}
+
+.form-container:hover {
+  transform: scale(1.01);
+}
+
+/* Form Block */
+.form-block {
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+.form-block h1 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #c43c86;
+}
+
+/* Form Inputs */
+.form-block label {
+  display: block;
+  margin: 10px 0 5px;
+  font-weight: 600;
+  color: #5c2b52;
+}
+
+.form-block input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 20px;
+  border: 1px solid #ffc4dd;
+  border-radius: 8px;
+  background: #ffffff;
+  font-size: 15px;
+}
+
+.form-block input:focus {
+  outline: none;
+  border: 1px solid #ec4c96;
+  box-shadow: 0 0 6px rgba(236, 76, 150, 0.3);
+}
+
+/* Button */
+.form-block button {
+  width: 100%;
+  padding: 12px;
+  background-color: #ec4c96;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.form-block button:hover {
+  background-color: #d03b83;
+}
+
+/* Bottom Link */
+.switch-link {
+  margin-top: 15px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.switch-link a {
+  color: #c43c86;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.switch-link a:hover {
+  text-decoration: underline;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media screen and (max-width: 768px) {
+  .split-layout {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .image-side {
+    width: 100%;
+    min-height: 550px; /* Ensures enough space for image */
+    background-image: url('image.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center center;
+    flex: none;
+    display: block;
+  }
+
+  .form-side {
+    width: 100%;
+    padding: 30px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+  }
+
+  .form-container {
+    max-width: 90%;
+    width: 100%;
+    box-shadow: none;
+  }
+
+  .overlay-content {
+    padding: 15px;
+    text-align: center;
+    position: relative;
+    top: auto;
+    transform: none;
+  }
+}
+
+
+
+
+

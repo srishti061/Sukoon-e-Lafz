@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Welcome - Sukoon-e-Lafz</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet"/>
+  <style>
+    body {
+      background-color: #fff0f7;
+      color: #5c2b52;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #c43c86;
+    }
+
+    input[type="password"] {
+      padding: 10px;
+      border: 2px solid #c43c86;
+      border-radius: 8px;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: #c43c86;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .error {
+      margin-top: 10px;
+      color: red;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Enter Password to View Sukoon-e-Lafz</h2>
+  <input type="password" id="pass" placeholder="Enter password" />
+  <button onclick="checkPassword()">Enter</button>
+  <div class="error" id="error-msg"></div>
+
+  <script>
+    function checkPassword() {
+      const input = document.getElementById('pass').value;
+      const correctPassword = "3786";  // 🔒 Set your password here
+
+      if (input === correctPassword) {
+        window.location.href = "index.html"; // ✅ Go to main site
+      } else {
+        document.getElementById('error-msg').textContent = "Incorrect password. Try again.";
+      }
+    }
+  </script>
+
+</body>
+</html>
